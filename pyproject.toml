@@ -5,7 +5,7 @@ description = "The AR4 digital twin project: the ar4 kDB profile, an MCP call lo
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
-    "kdb-tools",
+    "evidence-grounding==0.6.0",  # the core checks, imported as kdb_tools; pinned because we grade with it
     "pyyaml>=6",
 ]
 
@@ -38,5 +38,3 @@ packages = ["src/twin_tools"]
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 
-[tool.uv.sources]
-kdb-tools = { git = "https://github.com/aegean-ai/kdb-tools", tag = "v0.5.1" }
