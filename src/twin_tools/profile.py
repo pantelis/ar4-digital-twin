@@ -1,4 +1,4 @@
-"""The ar4 profile: the AR4 kDB's page rules, registered with kdb-tools as a profile.
+"""The ar4 profile: the AR4 kDB's page rules, registered with evidence-grounding as a profile.
 
 A page states its numbers under quantities. Each quantity has a value, a unit from
 twin_tools.units, and either the id of a source on the page that states it, or a formula over
