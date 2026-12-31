@@ -21,7 +21,7 @@ graph TB
     docs["AR4 manual, datasheets, spreadsheets<br/>and the few other sources listed below"]
     kdb["kDB of AR4 specs<br/>every value with a cited source"]
     agent["Your agent, on Pydantic AI<br/>reads the documents, drives FreeCAD"]
-    kcheck["okf-validate, okf-ground<br/>kdb-tools with the ar4 profile"]
+    kcheck["okf-validate, okf-ground<br/>evidence-grounding with the ar4 profile"]
     mcp["twin-blwfish<br/>FreeCAD MCP server, every call logged"]
     freecad["FreeCAD 1.1.3, headless<br/>parametric parts"]
     cad["cad/<br/>one FreeCAD document and mesh per link"]
@@ -257,7 +257,7 @@ you hand it in.
 | `twin-check` | Loads `twin/build.py`, builds the Newton model and checks it: every link has mass, every joint has limits, an effort limit and a velocity limit, every one of those values and every shape density was read from the kDB, the gripper built alone matches the one on the arm, the axes of the joints labeled `J1` to `J6` follow the DH rows in the kDB, the arm released at rest under gravity stays finite and inside its limits, and the gripper holds the course cube. |
 | `twin-guisave` | Opens every `.FCStd` under `cad/`, `cad/gripper/` included, in GUI FreeCAD on a virtual display, shows the parts, gives each assembly joint its view provider, solves the assembly and saves. Run it in the container after every change to `cad/`. |
 | `twin-sync` | Opens the FreeCAD documents in `cad/` with `freecadcmd` and compares them with the kDB: every spreadsheet reference names a quantity, every spreadsheet value matches it (in the assembly's sheet too, if it has one), every sketch constraint and pad length is bound to the spreadsheet, every STL matches its recomputed part, and every link sits at its DH frame in `cad/ar4.FCStd`. Run it in the container. |
-| `okf-validate`, `okf-ground` | The [kdb-tools](https://github.com/aegean-ai/kdb-tools) checks, with the `ar4` profile's rules. `okf-ground` checks every source against its document. |
+| `okf-validate`, `okf-ground` | The [evidence-grounding](https://github.com/aegean-ai/evidence-grounding) checks (the package is called `kdb-tools` up to version 0.5.2, which includes the version pinned here), with the `ar4` profile's rules. `okf-ground` checks every source against its document. |
 
 Newton accepts a joint with no limits and a link with no mass without complaint. It uses limits of
 1e10 and effort and velocity limits of 1e6. It gives an empty link a mass of 0. It gives a shape
