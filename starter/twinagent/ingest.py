@@ -1,7 +1,7 @@
 """ingest <document>: read the manual, a datasheet or a spreadsheet and add its numbers to the kDB.
 
 What the starter does: it reads a PDF a few pages at a time, or a spreadsheet one sheet at a time,
-with the extraction agent from kdb-tools. Its output is typed quantities, each with a unit from
+with the extraction agent from evidence-grounding. Its output is typed quantities, each with a unit from
 twin_tools.units. A quantity read from text is a kdb_tools.agent.Quote and one read from a
 spreadsheet is a kdb_tools.agent.CellValue, so the agent sends back any quote that is not on its
 page and any cell that does not hold its value. What is yours: better instructions, which pages
